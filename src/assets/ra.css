@@ -27,7 +27,7 @@
 
 /* form fields */
 .itp-field { display: grid; gap: 4px; margin-bottom: 12px; }
-.itp-field > span { color: var(--ink); font-weight: 600; font-size: 15px; }
+.itp-field > span { color: var(--ink); font-weight: 700; font-size: 15px; }
 .itp-field small { color: var(--ink-3); font-size: 13px; }
 .itp-field input[type="text"], .itp-field input[type="date"], .itp-field input[type="time"], .itp-field select, .itp-field textarea,
 .itp-table input, .itp-table select {
@@ -41,9 +41,9 @@
 /* tables */
 .itp-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
 .itp-table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 14px; color: var(--ink-2); }
-.itp-table th { position: sticky; top: 0; padding: 8px; background: var(--panel-2); color: var(--ink); border-bottom: 1px solid var(--line-2); font-size: 13px; font-weight: 600; text-align: left; vertical-align: bottom; }
+.itp-table th { position: sticky; top: 0; padding: 8px; background: var(--panel-2); color: var(--ink); border-bottom: 1px solid var(--line-2); font-size: 13px; font-weight: 700; text-align: left; vertical-align: bottom; }
 .itp-table td { padding: 6px; border-top: 1px solid var(--line); vertical-align: top; }
-.itp-remove { border: 0; background: none; color: var(--stop); font: 600 14px/1.2 var(--font); cursor: pointer; padding: 6px; }
+.itp-remove { border: 0; background: none; color: var(--stop); font: 700 14px/1.2 var(--font); cursor: pointer; padding: 6px; }
 .itp-status { display: inline-block; padding: 2px 8px; border: 1px solid transparent; border-radius: var(--radius); font: 400 11px/1.6 var(--mono); letter-spacing: 0.04em; white-space: nowrap; }
 .itp-s-bad { background: var(--blush); border-color: var(--stop); color: var(--stop); }
 .itp-s-warn { background: var(--blush); color: var(--caution); }
@@ -53,7 +53,7 @@
 /* the guided path */
 .itp-triggers { display: grid; gap: 18px; }
 .itp-trigger-group .rc-options { flex-direction: column; align-items: stretch; }
-.itp-trigger-group .rc-options label { font-weight: 500; justify-content: flex-start; align-items: flex-start; }
+.itp-trigger-group .rc-options label { font-weight: 400; justify-content: flex-start; align-items: flex-start; }
 .itp-trigger-group .rc-options input { margin-top: 4px; }
 .itp-trigger-group legend { color: var(--ink-2); font: 400 12px/1.6 var(--mono); letter-spacing: .05em; }
 .ra-step { display: flex; gap: 12px; align-items: flex-start; }
@@ -92,7 +92,7 @@
 
 /* the file note */
 .ra-note { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
-.ra-note h2 { margin: 0 0 4px; font: 600 22px/1.25 var(--font); letter-spacing: -0.02em; }
+.ra-note h2 { margin: 0 0 4px; font: 700 22px/1.25 var(--display); letter-spacing: -0.02em; }
 .ra-note .ra-meta { margin: 0 0 14px; color: var(--ink-3); font-size: 13px; }
 .ra-note fieldset { margin: 0 0 14px; padding: 0; border: 0; }
 .ra-note legend { color: var(--ink-2); font: 400 12px/1.6 var(--mono); letter-spacing: .05em; margin-bottom: 6px; }

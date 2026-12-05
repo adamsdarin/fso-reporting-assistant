@@ -60,7 +60,7 @@ src/                 the app (edit here)
   *.html             one page per tool; relative links, no server needed
   assets/base.css           the FSOtools identity's tokens, page chrome, question cards (from the ITPM Assistant)
   assets/ra.css             tool styles, the file note's print layout
-  assets/ra-fonts.css, assets/fonts/   Inter and JetBrains Mono (OFL), embedded in each built page
+  assets/ra-fonts.css, assets/fonts/   Archivo, Atkinson Hyperlegible and JetBrains Mono (OFL), embedded in each built page
   assets/ra-xlsx.js         .xlsx writer (SpreadsheetML + stored ZIP, no library; copied from the ITPM Assistant)
   assets/ra-workbook.js     sheet definitions, formulas, matching rules, shared helpers
   assets/ra-events.js       the 27 events, questions, clocks and the decision engine
@@ -92,7 +92,8 @@ Node 22 or later. No dependencies.
 ## Look and brand
 
 The pages wear the FSOtools night identity: charcoal ground, the logo's blue,
-Inter and JetBrains Mono, square corners. That identity belongs to the website
+Archivo for headings and the wordmark, Atkinson Hyperlegible for text (400 and
+700 only), JetBrains Mono, square corners. That identity belongs to the website
 repository (`fsotools-website/BRAND.md`), not to this one. `npm run brand-check`
 loads the website's own checker (`scripts/brand-check.mjs`) from the checkout
 beside this one (`../fsotools-website`, or the path in `FSOTOOLS_WEBSITE`), so
