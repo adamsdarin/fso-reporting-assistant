@@ -1,8 +1,24 @@
 # HANDOFF — FSO Reporting Assistant
 
-Last updated: 2026-11-23 by Claude (branch `claude/sead3-row-corrections`, on top of `claude/night-identity`: four website rows corrected against SEAD 3 and ISL 2021-02).
+Last updated: 2026-12-05 by Claude (branch `claude/site-typefaces`: the pages take the website's typefaces, Archivo, Atkinson Hyperlegible and JetBrains Mono, so they pass its brand check again and can be bundled for fsotools.ai/reporting/aid/).
 
 ## Current State
+2026-12-05 (owner request in the fsotools-website session, "merge PR #72",
+which publishes this aid at fsotools.ai/reporting/aid/; branch
+`claude/site-typefaces` from `main` 72a145c): `npm run site-bundle` refused
+`main`, because the website's brand check has named Archivo, Atkinson
+Hyperlegible and JetBrains Mono since its 2026-11-23 relaunch and these pages
+still embedded Inter. The change follows the FSO ITPM Assistant's commit
+e152594 of 2026-11-23: Inter and its licence are gone; headings and the
+wordmark are Archivo at 108% width (h1 800, h2 700, as the website draws
+them); text is Atkinson Hyperlegible at 400 and 700 only, so every 500 became
+400 and every 600 on `var(--font)` became 700; the file note's heading is
+Archivo; a page title steps down to 32px at 640px and below. No page text,
+event, rule, citation, script or workbook changed. A test pins the font
+files, licences and tokens. `npm test`: 16 pass, 1 skip (the website-table
+comparison, which needs a checkout beside this one; run against the website
+branch it passed: the 27 rows match). `npm run brand-check`: 3 pages pass.
+
 2026-11-23 (owner request in the fsotools-website session, "Yes, fix them";
 branch `claude/sead3-row-corrections`, worktree `.claude/worktrees/sead3-rows`,
 on top of `claude/night-identity`; committed and pushed 2026-11-23 on the
@@ -94,6 +110,11 @@ table. See `CITATIONS.md`.
 - Repository visibility (private for now) and license.
 
 ## Log
+- 2026-12-05 Claude — The site's typefaces (Archivo, Atkinson Hyperlegible,
+  JetBrains Mono) in place of Inter, after the ITPM Assistant's e152594, so the
+  pages pass the website's brand check and `npm run site-bundle` can package
+  them for fsotools-website PR #72. Branch `claude/site-typefaces`; the
+  repository is public.
 - 2026-11-23 Claude — Took the website's four corrected SEAD 3 rows
   (fsotools-website commit b9e2097): re-extracted the fixture and `SITE_ROWS`,
   turned three "something else" answers from "settle" into "consider" now that

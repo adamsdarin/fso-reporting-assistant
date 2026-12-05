@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
@@ -306,6 +306,8 @@ test('the offline build: one self-contained file per page, with no network acces
     }
     assert.ok(html.includes('/* ra-fonts.css */'), `${p}: fonts inlined`);
     assert.equal(html.match(/url\('data:font\/woff2;base64,/g)?.length, 4, `${p}: four embedded fonts`);
+    // The FSOtools faces and no other: Archivo (one variable file), Atkinson Hyperlegible 400 and 700, JetBrains Mono.
+    assert.deepEqual([...html.matchAll(/@font-face \{ font-family: '([^']+)'/g)].map((m) => m[1]), ['Archivo', 'Atkinson Hyperlegible', 'Atkinson Hyperlegible', 'JetBrains Mono'], `${p}: the embedded faces`);
     assert.ok(!/url\((?!'data:)/.test(html.replace(/<script>[\s\S]*?<\/script>/g, '')), `${p}: no stylesheet url() points at a file`);
     assert.ok(html.lastIndexOf('<script>') > html.indexOf('<main>'), `${p}: scripts at the end of the body`);
     // No script in the built page reaches the network or browser storage, and no external URL sits in script.
@@ -315,6 +317,19 @@ test('the offline build: one self-contained file per page, with no network acces
       for (const u of s[1].matchAll(/https?:\/\/[^\s'"`)]+/g)) assert.match(u[0], /^http:\/\/(schemas\.openxmlformats\.org|purl\.org|www\.w3\.org)\/|^https:\/\/(www\.ecfr\.gov|www\.dni\.gov|www\.odni\.gov|www\.dcsa\.mil|fsotools\.ai|www\.acquisition\.gov|www\.govinfo\.gov|www\.esd\.whs\.mil|www\.archives\.gov|uscode\.house\.gov|www\.gao\.gov|assets\.performance\.gov|dibnet\.dod\.mil)(?:\/|$)/, `${p}: unexpected URL in script: ${u[0]}`);
     }
   }
+});
+
+test('fonts: every file in the folder is embedded, and each face comes with its licence', () => {
+  const folder = readdirSync(join(ROOT, 'src', 'assets', 'fonts')).sort();
+  const embedded = [...src('assets/ra-fonts.css').matchAll(/url\('fonts\/([a-z0-9-]+\.woff2)'\)/g)].map((m) => m[1]).sort();
+  assert.deepEqual(folder.filter((f) => f.endsWith('.woff2')), embedded, 'no font file is left unused, none is missing');
+  assert.deepEqual(folder.filter((f) => !f.endsWith('.woff2')), ['OFL-Archivo.txt', 'OFL-Atkinson-Hyperlegible.txt', 'OFL-JetBrains-Mono.txt']);
+  for (const f of folder.filter((x) => x.endsWith('.txt'))) assert.match(src(`assets/fonts/${f}`), /SIL Open Font License/, f);
+  // The tokens name the faces the stylesheet embeds (the website's BRAND.md decides them).
+  const css = src('assets/base.css');
+  assert.match(css, /--font: 'Atkinson Hyperlegible', /);
+  assert.match(css, /--display: 'Archivo', /);
+  assert.match(css, /--mono: 'JetBrains Mono', /);
 });
 
 test('site bundle: pages byte-identical to dist, an offline zip, and a manifest of hashes', async (t) => {
