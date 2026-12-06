@@ -1,0 +1,11 @@
+/* Archivo, Atkinson Hyperlegible and JetBrains Mono, the FSOtools faces
+   (fsotools-website BRAND.md), SIL Open Font License (fonts/OFL-Archivo.txt,
+   fonts/OFL-Atkinson-Hyperlegible.txt, fonts/OFL-JetBrains-Mono.txt). Archivo
+   is one variable file (weight 100-900, width 62%-125%); Atkinson Hyperlegible
+   has 400 and 700 only, so the stylesheets ask for no other weight of it. The
+   build embeds each file in the page as a data: URI, so the offline pages still
+   load nothing. */
+@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url('fonts/archivo-latin-wdth-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
