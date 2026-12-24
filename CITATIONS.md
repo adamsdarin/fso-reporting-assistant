@@ -11,12 +11,9 @@ official texts:
   12 June 2017), read from the official scanned PDF at
   https://www.dni.gov/files/NCSC/documents/Regulations/SEAD-3-Reporting-U.pdf on 31 October 2026.
 - **DFARS 252.204-7012** on acquisition.gov, read 31 October 2026.
-- **DCSA ISL 2021-02** (issued 12 August 2021, revised May 2024): **not re-read
-  in this pass.** The DCSA PDF returned HTTP 403 to the build environment. ISL
-  wording follows the reviewed table on https://fsotools.ai/reporting/industry/
-  (checked there against the May 2024 revision on 23 September 2026) and the FSO
-  ITPM Assistant's CITATIONS.md, which quotes the owner's DCSA Library copy. The
-  pages label ISL-only statements "wording from the fsotools.ai reviewed table".
+- **DCSA ISL 2021-02** (issued 12 August 2021, revised May 2024; 13 pages): read in
+  full in the approved DCSA Library on 24 December 2026. The section on it below
+  gives the pages.
 - SEAD 4, the DCSA SEAD 3 Desktop Aid, the DCSA October 2026 Industry Stakeholder
   Engagement briefing and the September 2026 Voice of Industry are cited as
   guidance through the website's October 2026 notes and were not re-checked.
@@ -112,7 +109,7 @@ approved DCSA Library (fsotools-website commit b9e2097). `SITE_ROWS` and
 The "something else" answers on those three events now end in "consider", not
 "settle": the ISL has been read and lists no further item. ISL Table 1 was
 read too and matches the cryptocurrency and mental-health rows; the
-`verified` notes on those two events still carry their earlier wording.
+`verified` notes on those two events were brought up to date on 2026-12-24.
 
 ## DFARS 252.204-7012 — verified on acquisition.gov
 
@@ -125,15 +122,32 @@ read too and matches the cryptocurrency and mental-health rows; the
 | DFARS 252.204-7012(f) | On request, access for DoD to additional information or equipment necessary for forensic analysis. |
 | DFARS 252.204-7012(m) | The clause is included in subcontracts for operationally critical support or involving covered defense information. |
 
-## ISL 2021-02 — from the fsotools.ai reviewed table (not re-read)
+## ISL 2021-02 — verified in the approved DCSA Library, 24 December 2026
 
-| Cite | What the aid takes from it |
-|---|---|
-| ISL 2021-02 | Covered individuals: eligibility granted through the NISP or in process; DCSA-cognizant contractors keep a written plan or SPP for SEAD 3 reporting (citing §117.7(e)); reports are based on the 13 adjudicative guidelines; DISS or its successor is the system; termination does not change the duty; the ISL does not alter or supersede 32 CFR part 117. |
-| ISL Table 1 | The defined foreign cryptocurrency criterion with its exceptions (unawareness; widely diversified funds), and the specified mental-health events. |
-| ISL Table 2, ISL Tables 2–3, ISL Tables 1–3 | Clarifications of SEAD 3 items by category (official contacts, continuing relationships, peer reporting, citizenship, media contacts, arrests, treatment, debt; Top Secret items). The aid sends "something else in this row" to "settle before deciding". |
-| ISL Table 4 | Unofficial foreign travel reporting for DoD-cognizant industry. |
-| ISL Appendix A | Data elements of the cryptocurrency report: name, exchange-host country, dollar value. |
+| Cite | Claim | Page | Result |
+|---|---|---|---|
+| ISL 2021-02 | Covered individuals: eligibility granted or in process | p. 1 | Verified |
+| ISL 2021-02 | The ISL does not alter or supersede 32 CFR part 117 | p. 1 | Verified |
+| ISL 2021-02 | Reports rest on the 13 adjudicative guidelines, go through DISS or its successor, and are still due after the person leaves | p. 2 | Verified |
+| ISL 2021-02 | DCSA-cognizant contractors keep a written plan or SPP for SEAD 3 reporting (citing §117.7(e)); compliance date 24 August 2021 | p. 5 | Verified. The aid's list of contents left out one element, how the procedures are carried out within the facility; added |
+| ISL Table 1 | Foreign cryptocurrency: the criterion and both exceptions (unawareness; widely diversified fund) | p. 4 | Verified |
+| ISL Table 1 | Cryptocurrency report data: name, exchange-host country, dollar value | p. 4 | Verified. They are the table's “Required data elements” column. The ISL has no Appendix A, so the aid no longer cites one |
+| ISL Table 1 | The specified mental-health events | p. 3 | Verified. The privacy advice beside them is the aid's own |
+| ISL Table 1 | No number of days for either report | pp. 3–4 | Verified |
+| ISL Table 2, ISL Tables 2–3, ISL Tables 1–3 | Clarifications of SEAD 3 items by category | Table 2 pp. 6–8; Table 3 pp. 9–10 | Verified. "Something else in this row" ends in "consider" |
+| ISL Table 4 | Unofficial foreign travel for DoD-cognizant industry | pp. 11–13 | Verified |
+
+Left as they are, for the owner:
+
+- The website row for cryptocurrency, copied here word for word (`SITE_ROWS`),
+  names "Appendix A data elements". That is a fix for the website first.
+- Media contacts: Table 2 (p. 8) joins the attempt to get classified information
+  and the resulting disclosure with "and"; SEAD 3 §G.2(b) asks for a report
+  whether or not anything was disclosed. The aid follows SEAD 3.
+- Table 2 (p. 7) gives three criteria for an exchange of personal information
+  with a foreign national; the aid does not list them.
+- Table 4 (p. 12) adds pre-travel steps, and handling for late and grouped
+  travel notices, that the aid does not list.
 
 ## Guidance cited through the website's October 2026 notes (not re-checked)
 
@@ -282,10 +296,9 @@ The test checks each string below against this file exactly as the page or the d
 
 **ISL 2021-02**
 
-- `ISL 2021-02` — from the fsotools.ai reviewed table (ISL not re-read)
-- `ISL Appendix A` — from the fsotools.ai reviewed table (ISL not re-read)
-- `ISL Table 1` — from the fsotools.ai reviewed table (ISL not re-read)
-- `ISL Table 2` — from the fsotools.ai reviewed table (ISL not re-read)
-- `ISL Table 4` — from the fsotools.ai reviewed table (ISL not re-read)
-- `ISL Tables 1–3` — from the fsotools.ai reviewed table (ISL not re-read)
-- `ISL Tables 2–3` — from the fsotools.ai reviewed table (ISL not re-read)
+- `ISL 2021-02` — verified (pages in the ISL 2021-02 section)
+- `ISL Table 1` — verified (pages in the ISL 2021-02 section)
+- `ISL Table 2` — verified (pages in the ISL 2021-02 section)
+- `ISL Table 4` — verified (pages in the ISL 2021-02 section)
+- `ISL Tables 1–3` — verified (pages in the ISL 2021-02 section)
+- `ISL Tables 2–3` — verified (pages in the ISL 2021-02 section)

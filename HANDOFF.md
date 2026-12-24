@@ -1,8 +1,21 @@
 # HANDOFF — FSO Reporting Assistant
 
-Last updated: 2026-12-05 by Claude (branch `claude/site-typefaces`: the pages take the website's typefaces, Archivo, Atkinson Hyperlegible and JetBrains Mono, so they pass its brand check again and can be bundled for fsotools.ai/reporting/aid/).
+Last updated: 2026-12-24 by Claude (ISL 2021-02 and Excel checks closed; branch `claude/close-citation-checks`). Before that: 2026-12-05 (branch `claude/site-typefaces`: the pages take the website's typefaces, Archivo, Atkinson Hyperlegible and JetBrains Mono, so they pass its brand check again and can be bundled for fsotools.ai/reporting/aid/).
 
 ## Current State
+2026-12-24 (owner request; branch `claude/close-citation-checks` from `main`
+b01768b, PR open, not merged, not released or re-imported): ISL 2021-02 was
+read in full in the approved DCSA Library. The cryptocurrency, mental-health
+and SPP outcomes are supported (pages in `CITATIONS.md`), so the "wording from
+the fsotools.ai reviewed table" labels are gone, "ISL Appendix A" became "ISL
+Table 1" (the ISL has no Appendix A), and the SPP contents gained the one
+element they lacked. `SITE_ROWS` is unchanged. The workbook was opened in
+desktop Excel (16.0, build 17932, read-only): a filled export matched the
+JavaScript rules on all 960 checked cells, including "Due by" (WORKDAY),
+"Alert" and the red "Due by" highlight; the 600 formulas of the blank workbook
+show no error value, and a typed row (Friday 18 December, 5 business days)
+came due Friday 25 December.
+
 2026-12-05 (owner request in the fsotools-website session, "merge PR #72",
 which publishes this aid at fsotools.ai/reporting/aid/; branch
 `claude/site-typefaces` from `main` 72a145c): `npm run site-bundle` refused
@@ -71,9 +84,8 @@ alone on one page. `npm run site-bundle` writes `site-bundle/` with
 Citations: the website's 27 authorities (fsotools-website commit 91cb8bc)
 match the texts. 32 CFR §117.8 (and §117.7(d)–(e), §117.19) checked against eCFR
 current as of 2026-10-29; SEAD 3 checked against the ODNI text; DFARS
-252.204-7012 against acquisition.gov. ISL 2021-02 not re-read (DCSA returned
-HTTP 403 to the build environment); its wording follows the website's reviewed
-table. See `CITATIONS.md`.
+252.204-7012 against acquisition.gov. ISL 2021-02 read in
+full in the approved DCSA Library on 2026-12-24. See `CITATIONS.md`.
 
 ## Next
 - Owner review of the plain-language labels, the "Not under these rules, but
@@ -81,22 +93,13 @@ table. See `CITATIONS.md`.
   layout, in a desktop browser and in Excel (the owner confirmed the ITPM
   workbook pattern works in desktop Excel on 2026-09-24; this workbook uses
   the same writer and adds a WORKDAY formula).
-- Verify ISL 2021-02 Tables 1–4 from a machine that can open the DCSA PDF and
-  remove the "wording from the fsotools.ai reviewed table" labels.
+- Decide the four ISL 2021-02 points left as they are (`CITATIONS.md`, end of
+  the ISL section). The first is a website fix.
 - Website integration (in `fsotools-website`, not here): landing page at
   `/reporting/aid/`, an import script following README's contract, the CSP
   header for `/reporting/aid/app/`, and the `.html` → extensionless redirects.
 
 ## Open Questions
-- **ISL 2021-02 not re-read.** The DCSA PDF could not be fetched from the
-  build environment. ISL-only outcomes (foreign cryptocurrency, specified
-  mental-health events, Tables 1–4 references, the SPP duty) say so on the
-  page and in CITATIONS.md.
-- **Excel formulas not machine-checked.** The ITPM Assistant checked its
-  formulas with the Python `formulas` library; it is not available here. The
-  File Notes "Due by" (WORKDAY) and "Alert" formulas and the Reporting Log
-  "Due by" highlight were checked by hand against the JavaScript rules on the
-  test table. Open the blank workbook in desktop Excel and type a row.
 - **Business days ignore holidays**: WORKDAY without a holiday list, and the
   page says so. SEAD 3 says "business days" without defining them.
 - **`ra-xlsx.js` is the ITPM writer verbatim**, so the file properties still
@@ -110,6 +113,8 @@ table. See `CITATIONS.md`.
 - Repository visibility (private for now) and license.
 
 ## Log
+- 2026-12-24 Claude — Closed the ISL 2021-02 and Excel checks at the owner's
+  request; branch `claude/close-citation-checks`. The website was not changed.
 - 2026-12-05 Claude — The site's typefaces (Archivo, Atkinson Hyperlegible,
   JetBrains Mono) in place of Inter, after the ITPM Assistant's e152594, so the
   pages pass the website's brand check and `npm run site-bundle` can package

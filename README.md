@@ -17,8 +17,8 @@ worded for the whole program.
 
 **Status: draft.** The 32 CFR §117.8 citations were checked against the eCFR
 text current as of 29 October 2026, SEAD 3 against the ODNI text and DFARS
-252.204-7012 against acquisition.gov; ISL 2021-02 wording follows the reviewed
-table on fsotools.ai because the DCSA PDF could not be fetched: see
+252.204-7012 against acquisition.gov, and ISL 2021-02 (Tables 1–4) against the
+DCSA letter on 24 December 2026: see
 `CITATIONS.md` and the Open Questions in `HANDOFF.md`.
 
 ## Where the data lives

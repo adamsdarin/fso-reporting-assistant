@@ -12,7 +12,8 @@
 // Rule text was checked against 32 CFR §117.8 on eCFR (current as of
 // 2026-10-29), SEAD 3 (ODNI, effective 12 June 2017) and DFARS 252.204-7012.
 // ISL 2021-02 (revised May 2024) was read in full on 2026-11-23, when the
-// website corrected four SEAD 3 rows against it (CITATIONS.md).
+// website corrected four SEAD 3 rows against it, and again on 2026-12-24 for
+// Tables 1-4 and the ISL-only events (CITATIONS.md has the pages).
 //
 // decide(eventId, answers) is pure: no DOM, no storage, no network.
 (function (root) {
@@ -529,7 +530,7 @@
             ? ['The deviation from the approved itinerary, or the unplanned Canada or Mexico day trip, with dates.', 'Unplanned contacts with foreign governments, companies or citizens and the reason for each (SEAD 3 App. A.1(g)).', 'Unusual or suspicious occurrences, and any foreign legal or customs incident (App. A.1(i)–(j)).', 'For emergency travel: who was told before departure and when.']
             : ['Complete itinerary, dates of travel, mode of transportation and carriers, passport data (SEAD 3 App. A.1(a)–(d)).', 'Names and association of foreign national travelling companions (App. A.1(e)).', 'Planned contacts with foreign governments, companies or citizens and the reason (App. A.1(f)).', 'Emergency point of contact (App. A.1(h)).'],
           next: [after ? 'Record the post-travel report in DISS and close the travel record.' : 'Give the defensive security and counterintelligence briefing when required (SEAD 3 §F.1(b)(1)(c)); tell the employee that deviations are due within five business days of return.', 'Official travel in direct support of an established U.S. Government contract follows official-travel rules; check the contract and any SCI or SAP directions.', SEAD3_SEP, RECORDS],
-          verified: 'Checked against SEAD 3 §F.1(b)(1): itinerary and approval prior to travel; deviations within five business days of return; unplanned Canada or Mexico day trips within five business days; emergency travel reported verbally before departure and in full within five business days of return.',
+          verified: 'Checked against SEAD 3 §F.1(b)(1): itinerary and approval prior to travel; deviations within five business days of return; unplanned Canada or Mexico day trips within five business days; emergency travel reported verbally before departure and in full within five business days of return. ISL 2021-02 Table 4 (pp. 11–13) repeats these.',
         };
       },
     },
@@ -659,17 +660,17 @@
       ask: () => ['covered', 'dod', 'cryptoType'],
       rules: (a) => {
         if (a.dod === 'no') return consider('Not under ISL 2021-02, but consider…', 'The foreign cryptocurrency criterion is DCSA’s (ISL 2021-02 Table 1) and applies under DoD cognizance. Ask your own CSA whether it has an equivalent reporting item; the company still evaluates the facts under §117.8(c)(1).', ['Record the decision.']);
-        if (a.cryptoType === 'fund') return consider('Not reportable under the ISL exception, but consider…', 'A holding through a widely diversified fund, such as an index fund, is excepted unless the instrument is entirely composed of foreign-state-backed, hosted or managed cryptocurrency (ISL 2021-02 Table 1, as reviewed on fsotools.ai).', ['Keep a note of the fund and why the exception applies.']);
-        if (a.cryptoType === 'unaware') return consider('Not reportable under the ISL exception, but consider…', 'The employee need not report when unaware that the cryptocurrency is foreign-state-backed, hosted or managed, or that the hosting exchange is foreign (ISL 2021-02 Table 1, as reviewed on fsotools.ai). Once aware, the criterion applies.', ['Tell the employee what to report if they learn of a foreign nexus.']);
+        if (a.cryptoType === 'fund') return consider('Not reportable under the ISL exception, but consider…', 'A holding through a widely diversified fund, such as an index fund, is excepted unless the instrument is entirely composed of foreign-state-backed, hosted or managed cryptocurrency (ISL 2021-02 Table 1).', ['Keep a note of the fund and why the exception applies.']);
+        if (a.cryptoType === 'unaware') return consider('Not reportable under the ISL exception, but consider…', 'The employee need not report when unaware that the cryptocurrency is foreign-state-backed, hosted or managed, or that the hosting exchange is foreign (ISL 2021-02 Table 1). Once aware, the criterion applies.', ['Tell the employee what to report if they learn of a foreign nexus.']);
         if (a.cryptoType === 'none') return consider('Not reportable as cryptocurrency, but consider…', 'Ordinary cryptocurrency ownership with no foreign-state backing, hosting or management and no foreign-exchange wallet is not an ISL 2021-02 criterion. Unusual financial gains may still be reportable: SEAD 3 §H.2(d) (Top Secret category) covers an unusual infusion of assets of $10,000 or greater.', ['Record the decision.']);
         return {
           kind: 'yes',
           title: 'Report the foreign cryptocurrency interest',
           recipients: [R.fso(), R.dcsa(a, 'DISS (or its successor) incident reporting path, by the FSO', 'ISL Table 1')],
-          when: { ...WHEN.none, text: 'ISL 2021-02 sets no number of days (wording from the fsotools.ai reviewed table).' },
-          include: ['The cryptocurrency name, the exchange’s host country and the dollar value (ISL Appendix A data elements, as reviewed on fsotools.ai).'],
+          when: { ...WHEN.none, text: 'ISL 2021-02 Table 1 sets no number of days.' },
+          include: ['The cryptocurrency name, the exchange’s host country and the dollar value (ISL Table 1, required data elements).'],
           next: ['Apply the exceptions exactly: unawareness of the foreign nexus, and widely diversified funds.', RECORDS],
-          verified: 'ISL 2021-02 could not be re-read in this pass; wording follows the fsotools.ai reviewed table (checked there against the May 2024 revision).',
+          verified: 'Checked against ISL 2021-02 Table 1 (p. 4): the criterion, both exceptions and the three data elements.',
         };
       },
     },
@@ -681,15 +682,15 @@
       ask: () => ['covered', 'dod', 'mhType'],
       rules: (a) => {
         if (a.dod === 'no') return consider('Not under ISL 2021-02, but consider…', 'The specified mental-health criteria are DCSA’s (ISL 2021-02 Table 1) and apply under DoD cognizance. Ask your own CSA what it requires; SEAD 3 §F.3(e) covers apparent mental-health issues observed in another covered individual where there is reason to believe they may impact the ability to protect classified information.', ['Record the decision.']);
-        if (a.mhType === 'routine') return consider('Not reportable under ISL 2021-02 Table 1, but consider…', 'Routine mental-health care is not one of the specified events; the ISL is not a rule to report every instance of mental-health care (fsotools.ai reviewed table). Only the listed events, and a condition the individual believes substantially and adversely affects judgment, reliability or trustworthiness, are reportable.', ['Do not record clinical detail in the file note.', 'If the employee later meets a listed criterion, report then.']);
+        if (a.mhType === 'routine') return consider('Not reportable under ISL 2021-02 Table 1, but consider…', 'Routine mental-health care is not one of the specified events; the ISL does not ask for a report of every instance of mental-health care. Only the listed events, and a condition the individual believes substantially and adversely affects judgment, reliability or trustworthiness, are reportable.', ['Do not record clinical detail in the file note.', 'If the employee later meets a listed criterion, report then.']);
         return {
           kind: 'yes',
           title: 'Report the specified event through the approved protected process',
           recipients: [R.fso(), R.dcsa(a, 'DISS (or its successor) incident report by the FSO, through the approved protected process', 'ISL Table 1')],
-          when: { ...WHEN.none, text: 'ISL 2021-02 sets no number of days (wording from the fsotools.ai reviewed table).' },
+          when: { ...WHEN.none, text: 'ISL 2021-02 Table 1 sets no number of days.' },
           include: ['Which specified criterion is met, and the facts that meet it, as the employee reports them through the protected channel.', 'In the company’s file note record only the criterion met, never a diagnosis or clinical detail.'],
           next: ['A report is not itself an adverse adjudication or a direction to stop treatment; apply the stated limits exactly.', 'Handle details only through authorized, privacy-protective channels.', RECORDS],
-          verified: 'ISL 2021-02 could not be re-read in this pass; the list of events follows the fsotools.ai reviewed table (checked there against the May 2024 revision).',
+          verified: 'Checked against ISL 2021-02 Table 1 (p. 3), which lists the events. The advice on privacy and on what to leave out of the file note is the aid’s own.',
         };
       },
     },
@@ -705,10 +706,10 @@
         kind: 'duty',
         title: 'No report to file now: a standing procedure duty',
         recipients: [{ who: 'Internal: the FSO keeps written procedures available for CSA review', via: a.dod === 'no' ? 'As your CSA directs' : 'Written plan or SPP, available for DCSA review', basis: '§117.8(a)(2); §117.7(e); ISL 2021-02', kind: K.required }],
-        when: { ...WHEN.none, text: 'A continuing duty, not a dated report. ISL 2021-02 required the written procedures from 24 August 2021 for DCSA-cognizant contractors (fsotools.ai key dates).' },
-        include: ['How covered personnel learn their SEAD 3 and adverse-information duties.', 'How the company receives, processes and manages reports, and routes the required DISS (or successor) submissions.', 'How personnel report concerns about other covered people (SEAD 3 §F.3).'],
+        when: { ...WHEN.none, text: 'A continuing duty, not a dated report. ISL 2021-02 (p. 5, citing §117.7(e)) says DCSA-cognizant contractors must have the written plan or SPP in place and available for review; its SEAD 3 compliance date was 24 August 2021.' },
+        include: ['How covered personnel learn their SEAD 3 and adverse-information duties.', 'How the company receives, processes and manages reports, and routes the required DISS (or successor) submissions.', 'How those procedures are carried out within the facility.', 'How personnel report concerns about other covered people (SEAD 3 §F.3).'],
         next: ['The procedures do not replace the individual’s responsibility or any other §117.8 report.', 'Review them against current DCSA guidance each year (good practice).'],
-        verified: '§117.8(a)(2) and §117.7(e) verified on eCFR; the ISL requirement follows the fsotools.ai reviewed table and the ITPM Assistant’s check of the owner’s ISL copy.',
+        verified: '§117.8(a)(2) and §117.7(e) verified on eCFR; the ISL requirement and the contents of the SPP checked against ISL 2021-02 (p. 5).',
       }),
     },
     {
@@ -740,7 +741,7 @@
         when: { ...WHEN.none, text: 'The rule sets no number of days: report once the facts are known. Do not delay a required report for an internal eligibility investigation (DCSA October 2026 briefing).' },
         include: ['The known facts and relevant detail, tied to the SEAD 4 adjudicative guideline they bear on (ISL 2021-02); nothing based on rumor or innuendo (§117.8(c)(1)).', 'Follow-up and final disposition through the same channel.'],
         next: ['Employment termination does not negate the duty; for a former employee, ask DCSA for the submission mechanism (§117.8(c)(1)(i)).', a.govsite === 'yes' ? 'Give the USG security point of contact for the location a copy of the report and its final disposition (§117.8(c)(1)(i)).' : 'If the employee is later assigned to a USG location, that location’s security POC gets a copy and the final disposition (§117.8(c)(1)(i)).', 'A report is not an adverse finding: DCSA adjudicates. Becker v. Philco protects required reports from defamation liability (§117.8(c)(1)(ii)).', 'If it may be espionage, sabotage, terrorism or subversion, the FBI report under §117.8(b) is separate: pick that event too.', RECORDS],
-        verified: 'Checked against §117.8(c)(1), (c)(1)(i)–(ii). The covered population (in process, reinstatable) follows ISL 2021-02 and the DCSA October 2026 briefing as reviewed on fsotools.ai.',
+        verified: 'Checked against §117.8(c)(1), (c)(1)(i)–(ii). The covered population (in process, reinstatable) follows ISL 2021-02 (p. 1: granted or in process) and the DCSA October 2026 briefing as reviewed on fsotools.ai (reinstatable).',
       }),
     },
     {
