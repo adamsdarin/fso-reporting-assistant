@@ -137,17 +137,21 @@ read too and matches the cryptocurrency and mental-health rows; the
 | ISL Table 2, ISL Tables 2–3, ISL Tables 1–3 | Clarifications of SEAD 3 items by category | Table 2 pp. 6–8; Table 3 pp. 9–10 | Verified. "Something else in this row" ends in "consider" |
 | ISL Table 4 | Unofficial foreign travel for DoD-cognizant industry | pp. 11–13 | Verified |
 
-Left as they are, for the owner:
+Decided by the owner on 24 December 2026:
 
-- The website row for cryptocurrency, copied here word for word (`SITE_ROWS`),
-  names "Appendix A data elements". That is a fix for the website first.
-- Media contacts: Table 2 (p. 8) joins the attempt to get classified information
-  and the resulting disclosure with "and"; SEAD 3 §G.2(b) asks for a report
-  whether or not anything was disclosed. The aid follows SEAD 3.
-- Table 2 (p. 7) gives three criteria for an exchange of personal information
-  with a foreign national; the aid does not list them.
-- Table 4 (p. 12) adds pre-travel steps, and handling for late and grouped
-  travel notices, that the aid does not list.
+- The cryptocurrency row's authority is "ISL Table 1 (criteria and required data
+  elements)", corrected on the website first and copied here (`SITE_ROWS`, the
+  fixture). The ISL has no Appendix A.
+- Media contacts: the aid keeps SEAD 3 §G.2(b), which asks for a report whether or
+  not anything was disclosed, and notes that ISL Table 2 (p. 8) joins its two
+  conditions with "and".
+- The three criteria for an exchange of personal information (ISL Table 2, p. 7)
+  are in the foreign-contact outcome, as steps for DoD-cognizant contractors.
+- The contractor's travel steps (ISL Table 4, pp. 12-13) are in the travel outcome,
+  for DoD-cognizant contractors: "Safe Travels", advisories, the pre-travel
+  briefing and post-travel debriefing, late notice, aggregate reporting and a
+  departing traveler. The ISL's links are not repeated:
+  they may have moved.
 
 ## Guidance cited through the website's October 2026 notes (not re-checked)
 

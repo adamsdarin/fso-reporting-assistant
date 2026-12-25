@@ -83,7 +83,7 @@
       trigger: 'Defined criteria only: ownership of cryptocurrency backed, hosted or managed by a foreign state, or of a wallet hosted by a foreign exchange. Exceptions: the employee is unaware of the foreign nexus, or holds it through a widely diversified fund (such as an index fund) unless the instrument is entirely composed of that foreign-nexus cryptocurrency. Full criteria and report contents →',
       route: 'Employee → FSO/designee → DISS/successor incident reporting path. This is a defined criterion; ordinary crypto ownership is not automatically reportable.',
       timing: '',
-      authority: 'ISL Table 1; Appendix A data elements',
+      authority: 'ISL Table 1 (criteria and required data elements)',
     },
     'isl-mental-health-row': {
       layer: 'sead3',
@@ -509,6 +509,17 @@
   const PREP = 'A preparation aid, not a determination: the rule, your CSA’s instructions, your contract and your DD Form 254 govern.';
   const RECORDS = 'Preserve the records: what you learned, from whom (by role), when, and what you did. Keep them with the security program’s records, access-restricted.';
   const SEAD3_SEP = 'The employee’s SEAD 3 self-report does not replace a company report: decide separately whether the facts also need an adverse-information report under §117.8(c)(1) or a suspicious-contact report under §117.8(c)(2).';
+  // The cleared contractor's own steps for unofficial travel: ISL 2021-02 Table 4, pp. 12-13.
+  const ISL_TRAVEL_BEFORE = [
+    'Give the traveler NCSC’s “Safe Travels” resource for required review, and any State Department travel advisory for the country (ISL Table 4).',
+    'If the country is named in the Director of National Intelligence’s Worldwide Threat Assessment, arrange a pre-travel briefing with your DCSA counterintelligence special agent (ISL Table 4).',
+    'For a routine traveler you may report travel in aggregate: the reporting period may not exceed 120 days, and the traveler reviews “Safe Travels” at least once a year (ISL Table 4).',
+    'If the traveler is leaving the company, report the travel immediately (ISL Table 4).',
+  ];
+  const ISL_TRAVEL_AFTER = [
+    'If the trip itself was not reported in advance, the employee tells you as soon as possible after it, within five business days, and you report it (ISL Table 4).',
+    'If the traveler reports contact with a foreign intelligence entity or another anomaly, arrange a post-travel debriefing with your DCSA counterintelligence special agent (ISL Table 4).',
+  ];
   const NO_INVESTIGATE = 'Do not investigate the person yourself and do not question them about it; record facts, not opinions.';
 
   const EVENTS = [
@@ -529,8 +540,8 @@
           include: after
             ? ['The deviation from the approved itinerary, or the unplanned Canada or Mexico day trip, with dates.', 'Unplanned contacts with foreign governments, companies or citizens and the reason for each (SEAD 3 App. A.1(g)).', 'Unusual or suspicious occurrences, and any foreign legal or customs incident (App. A.1(i)–(j)).', 'For emergency travel: who was told before departure and when.']
             : ['Complete itinerary, dates of travel, mode of transportation and carriers, passport data (SEAD 3 App. A.1(a)–(d)).', 'Names and association of foreign national travelling companions (App. A.1(e)).', 'Planned contacts with foreign governments, companies or citizens and the reason (App. A.1(f)).', 'Emergency point of contact (App. A.1(h)).'],
-          next: [after ? 'Record the post-travel report in DISS and close the travel record.' : 'Give the defensive security and counterintelligence briefing when required (SEAD 3 §F.1(b)(1)(c)); tell the employee that deviations are due within five business days of return.', 'Official travel in direct support of an established U.S. Government contract follows official-travel rules; check the contract and any SCI or SAP directions.', SEAD3_SEP, RECORDS],
-          verified: 'Checked against SEAD 3 §F.1(b)(1): itinerary and approval prior to travel; deviations within five business days of return; unplanned Canada or Mexico day trips within five business days; emergency travel reported verbally before departure and in full within five business days of return. ISL 2021-02 Table 4 (pp. 11–13) repeats these.',
+          next: [after ? 'Record the post-travel report in DISS and close the travel record.' : 'Give the defensive security and counterintelligence briefing when required (SEAD 3 §F.1(b)(1)(c)); tell the employee that deviations are due within five business days of return.', ...(a.dod === 'no' ? [] : after ? ISL_TRAVEL_AFTER : ISL_TRAVEL_BEFORE), 'Official travel in direct support of an established U.S. Government contract follows official-travel rules; check the contract and any SCI or SAP directions.', SEAD3_SEP, RECORDS],
+          verified: 'Checked against SEAD 3 §F.1(b)(1): itinerary and approval prior to travel; deviations within five business days of return; unplanned Canada or Mexico day trips within five business days; emergency travel reported verbally before departure and in full within five business days of return. ISL 2021-02 Table 4 (pp. 11–13) repeats these and adds the contractor’s steps listed here.',
         };
       },
     },
@@ -552,8 +563,8 @@
           include: fie
             ? ['Service(s) involved, name of the individual(s) contacted, date(s), nature of the contact including anything unusual or suspicious, likelihood of future contact (SEAD 3 App. A.2).']
             : ['Name of the foreign national(s), citizenship, occupation, nature of the relationship (business or personal), duration and frequency of contact, current status (SEAD 3 App. A.3).'],
-          next: [fie ? 'A foreign intelligence entity contact with eligible employees is also the company’s suspicious-contact report under §117.8(c)(2); if it may be espionage, §117.8(b) applies: pick that event too.' : 'Updates are due only on a significant change in the nature of the contact (SEAD 3 §F.2(b)(2)).', 'Some relationship items (foreign national roommate, cohabitant, marriage) apply only to the Top Secret / “Q” category: see “Foreign citizenship, affiliation and interests”.', SEAD3_SEP, RECORDS],
-          verified: 'Checked against SEAD 3 §F.2(b)(1)–(2) and §D.8 (foreign national: any person who is not a U.S. citizen or U.S. national).',
+          next: [fie ? 'A foreign intelligence entity contact with eligible employees is also the company’s suspicious-contact report under §117.8(c)(2); if it may be espionage, §117.8(b) applies: pick that event too.' : 'Updates are due only on a significant change in the nature of the contact (SEAD 3 §F.2(b)(2)).', ...(fie || a.dod === 'no' ? [] : ['If the ground is an exchange of personal information, ISL 2021-02 Table 2 treats it as reportable when all three are true: the employee knows the person’s name and nationality, during or after the exchange; the information is not something the public could reasonably be expected to have, or that the employee would willingly make public; and the contact recurs or is expected to. Bonds of affection, personal obligation and intimate contact have no such test.']), 'Some relationship items (foreign national roommate, cohabitant, marriage) apply only to the Top Secret / “Q” category: see “Foreign citizenship, affiliation and interests”.', SEAD3_SEP, RECORDS],
+          verified: 'Checked against SEAD 3 §F.2(b)(1)–(2) and §D.8 (foreign national: any person who is not a U.S. citizen or U.S. national); the three criteria for personal information against ISL 2021-02 Table 2 (p. 7).',
         };
       },
     },
@@ -626,8 +637,8 @@
             media: ['Date(s), media outlet, representative, nature and purpose, whether classified or protected information was involved, current status (App. A.14).'],
             arrest: ['Date(s), location(s), charges or circumstances, disposition (App. A.15).'],
           }[t],
-          next: [t === 'elicitation' ? 'An attempt to get classified information from an eligible employee is also the company’s suspicious-contact report under §117.8(c)(2); if it may be espionage, report to the FBI under §117.8(b): pick that event too.' : t === 'arrest' ? 'Evaluate the facts as possible adverse information under §117.8(c)(1); a Government-site, customer or law-enforcement report may also be required.' : 'Report the contact whether or not it resulted in a disclosure; media contact in the course of official duties need not be reported (SEAD 3 §G.2(b)).', SEAD3_SEP, RECORDS],
-          verified: `Checked against SEAD 3: ${cite}.`,
+          next: [t === 'elicitation' ? 'An attempt to get classified information from an eligible employee is also the company’s suspicious-contact report under §117.8(c)(2); if it may be espionage, report to the FBI under §117.8(b): pick that event too.' : t === 'arrest' ? 'Evaluate the facts as possible adverse information under §117.8(c)(1); a Government-site, customer or law-enforcement report may also be required.' : 'Report the contact whether or not it resulted in a disclosure; media contact in the course of official duties need not be reported (SEAD 3 §G.2(b)).', ...(t === 'media' && a.dod !== 'no' ? ['ISL 2021-02 Table 2 words this more narrowly: it joins the media’s interest in protected information with “and” to an inquiry that reveals mishandling or unauthorized disclosure. This aid follows SEAD 3, which does not wait for a disclosure.'] : []), SEAD3_SEP, RECORDS],
+          verified: `Checked against SEAD 3: ${cite}.${t === 'media' ? ' The difference in wording was checked against ISL 2021-02 Table 2 (p. 8).' : ''}`,
         };
       },
     },

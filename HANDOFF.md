@@ -3,6 +3,12 @@
 Last updated: 2026-12-24 by Claude (ISL 2021-02 and Excel checks closed; branch `claude/close-citation-checks`). Before that: 2026-12-05 (branch `claude/site-typefaces`: the pages take the website's typefaces, Archivo, Atkinson Hyperlegible and JetBrains Mono, so they pass its brand check again and can be bundled for fsotools.ai/reporting/aid/).
 
 ## Current State
+2026-12-24 (owner's wording decisions; branch `claude/owner-wording-decisions`,
+PR open): the four ISL 2021-02 points left open are settled and made
+(`CITATIONS.md`, end of the ISL section). `SITE_ROWS` and the fixture carry the
+corrected cryptocurrency authority, so the website's
+`claude/crypto-row-table-1` must merge first.
+
 2026-12-24 (owner request; branch `claude/close-citation-checks` from `main`
 b01768b, PR open, not merged, not released or re-imported): ISL 2021-02 was
 read in full in the approved DCSA Library. The cryptocurrency, mental-health
@@ -93,8 +99,6 @@ full in the approved DCSA Library on 2026-12-24. See `CITATIONS.md`.
   layout, in a desktop browser and in Excel (the owner confirmed the ITPM
   workbook pattern works in desktop Excel on 2026-09-24; this workbook uses
   the same writer and adds a WORKDAY formula).
-- Decide the four ISL 2021-02 points left as they are (`CITATIONS.md`, end of
-  the ISL section). The first is a website fix.
 - Website integration (in `fsotools-website`, not here): landing page at
   `/reporting/aid/`, an import script following README's contract, the CSP
   header for `/reporting/aid/app/`, and the `.html` → extensionless redirects.
@@ -113,6 +117,8 @@ full in the approved DCSA Library on 2026-12-24. See `CITATIONS.md`.
 - Repository visibility (private for now) and license.
 
 ## Log
+- 2026-12-24 Claude — Made the owner's four ISL 2021-02 wording decisions;
+  branch `claude/owner-wording-decisions`.
 - 2026-12-24 Claude — Closed the ISL 2021-02 and Excel checks at the owner's
   request; branch `claude/close-citation-checks`. The website was not changed.
 - 2026-12-05 Claude — The site's typefaces (Archivo, Atkinson Hyperlegible,
