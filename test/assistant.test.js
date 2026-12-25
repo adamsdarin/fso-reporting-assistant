@@ -407,3 +407,20 @@ test('the built pages are on the FSOtools identity (the website\'s brand check)'
   assert.deepEqual(result.failed, {});
   assert.equal(result.files.length, PAGES.length);
 });
+
+test('ISL 2021-02 wording the owner settled on 2026-12-24: Table 1, media, personal information, travel steps', () => {
+  const { RaEvents: E } = sandbox();
+  const next = (id, a) => E.decide(id, { covered: 'yes', ...a }).next.join(' ');
+  assert.equal(E.SITE_ROWS['isl-crypto-row'].authority, 'ISL Table 1 (criteria and required data elements)');
+  const media = next('targeting-criminal', { dod: 'yes', targetType: 'media' });
+  assert.match(media, /whether or not it resulted in a disclosure/);
+  assert.match(media, /ISL 2021-02 Table 2 words this more narrowly/);
+  assert.doesNotMatch(next('targeting-criminal', { dod: 'yes', targetType: 'arrest' }), /more narrowly/);
+  assert.match(next('foreign-contacts', { dod: 'yes', contactType: 'relationship' }), /reportable when all three are true/);
+  assert.doesNotMatch(next('foreign-contacts', { dod: 'yes', contactType: 'fie' }), /all three are true/);
+  const before = next('travel', { dod: 'yes', travelPhase: 'before' });
+  for (const re of [/Safe Travels/, /pre-travel briefing/, /120 days/, /leaving the company/]) assert.match(before, re);
+  assert.match(next('travel', { dod: 'yes', travelPhase: 'after' }), /post-travel debriefing/);
+  // The ISL binds DoD-cognizant contractors only.
+  for (const [id, a] of [['travel', { travelPhase: 'before' }], ['travel', { travelPhase: 'after' }], ['foreign-contacts', { contactType: 'relationship' }], ['targeting-criminal', { targetType: 'media' }]]) assert.doesNotMatch(next(id, { ...a, dod: 'no' }), /ISL/, id);
+});

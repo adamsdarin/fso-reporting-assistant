@@ -53,7 +53,7 @@
     "trigger": "Defined criteria only: ownership of cryptocurrency backed, hosted or managed by a foreign state, or of a wallet hosted by a foreign exchange. Exceptions: the employee is unaware of the foreign nexus, or holds it through a widely diversified fund (such as an index fund) unless the instrument is entirely composed of that foreign-nexus cryptocurrency. Full criteria and report contents →",
     "route": "Employee → FSO/designee → DISS/successor incident reporting path. This is a defined criterion; ordinary crypto ownership is not automatically reportable.",
     "timing": "",
-    "authority": "ISL Table 1; Appendix A data elements"
+    "authority": "ISL Table 1 (criteria and required data elements)"
   },
   "isl-mental-health-row": {
     "layer": "sead3",
