@@ -33,6 +33,12 @@
 .itp-table input, .itp-table select {
   width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--ground); color: var(--ink); font: 15px/1.4 var(--font);
 }
+/* On screen a field's edge is all that shows it, so it needs 3:1 (BRAND.md):
+   --ink-3, not --line-2. Paper keeps --line-2. */
+@media screen {
+  .itp-field input[type="text"], .itp-field input[type="date"], .itp-field input[type="time"], .itp-field select, .itp-field textarea,
+  .itp-table input, .itp-table select { border-color: var(--ink-3); }
+}
 .itp-field input:focus-visible, .itp-field select:focus-visible, .itp-field textarea:focus-visible, .itp-table input:focus-visible, .itp-table select:focus-visible { outline: 2px solid var(--blue-400); outline-offset: 1px; border-color: var(--blue-400); }
 .itp-field textarea { min-height: 84px; resize: vertical; }
 .itp-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
@@ -84,6 +90,7 @@
 .ra-recipients small { display: block; color: var(--ink-3); font-size: 13px; }
 .ra-due { margin: 6px 0 0; padding: 8px 10px; background: var(--panel-2); border-left: 2px solid var(--blue); border-radius: var(--radius); font-size: 14px; }
 .ra-due input[type="date"] { min-height: 34px; padding: 4px 6px; margin-left: 6px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--ground); color: var(--ink); font: 14px var(--font); }
+@media screen { .ra-due input[type="date"] { border-color: var(--ink-3); } }
 .ra-prep { margin: 10px 0 0; color: var(--ink-2); font-size: 13px; font-style: italic; }
 .ra-links a { margin-right: 12px; }
 .rc-summary .itp-result dl { grid-template-columns: 1fr; gap: 2px; }

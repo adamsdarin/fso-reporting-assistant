@@ -1,6 +1,6 @@
 # HANDOFF — FSO Reporting Assistant
 
-Last updated: 2026-12-24 by Claude (ISL 2021-02 and Excel checks closed; branch `claude/close-citation-checks`). Before that: 2026-12-05 (branch `claude/site-typefaces`: the pages take the website's typefaces, Archivo, Atkinson Hyperlegible and JetBrains Mono, so they pass its brand check again and can be bundled for fsotools.ai/reporting/aid/).
+Last updated: 2026-12-27 by Claude (field borders on screen; branch `claude/field-borders`). Before that: 2026-12-24 (ISL 2021-02 and Excel checks closed; branch `claude/close-citation-checks`). Before that: 2026-12-05 (branch `claude/site-typefaces`: the pages take the website's typefaces, Archivo, Atkinson Hyperlegible and JetBrains Mono, so they pass its brand check again and can be bundled for fsotools.ai/reporting/aid/).
 
 ## Current State
 2026-12-24 (owner's wording decisions; branch `claude/owner-wording-decisions`,
@@ -117,6 +117,15 @@ full in the approved DCSA Library on 2026-12-24. See `CITATIONS.md`.
 - Repository visibility (private for now) and license.
 
 ## Log
+- 2026-12-27 Claude — Text boxes, date and time boxes, dropdowns and text areas show
+  their edge on screen (branch `claude/field-borders`). A field's border was `--line-2`, 1.70:1 on a
+  panel, where a field's edge needs 3:1 (the website's BRAND.md, Line).
+  Two `@media screen` rules in `ra.css` give them `--ink-3` (5.46:1), the date
+  asked for in a due-date box included (1.57:1 to 5.03:1). They are screen-only
+  because the two tokens print as different greys; print, focus and sizes are
+  unchanged. A test pins it. Found, not fixed: the file note's print rule that
+  turns fields into an underline loses to the screen rule for text, date and time
+  boxes, which print as full boxes.
 - 2026-12-24 Claude — Made the owner's four ISL 2021-02 wording decisions;
   branch `claude/owner-wording-decisions`.
 - 2026-12-24 Claude — Closed the ISL 2021-02 and Excel checks at the owner's
