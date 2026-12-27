@@ -332,6 +332,18 @@ test('fonts: every file in the folder is embedded, and each face comes with its 
   assert.match(css, /--mono: 'JetBrains Mono', /);
 });
 
+test('a field shows its edge on screen, and paper keeps the lighter line', () => {
+  // BRAND.md (Line): --ink-3 is 5.93:1 on the ground and 5.46:1 on a panel; --line-2 is 1.85:1 and 1.70:1.
+  const css = src('assets/ra.css');
+  const fields = /^(\.itp-field input\[type="text"\][^{]*)\{[^}]*border: 1px solid var\(--line-2\)[^}]*\}/m.exec(css);
+  assert.ok(fields, 'the shared field rule');
+  const flat = (x) => x.replace(/\s+/g, ' ').trim();
+  const screen = /@media screen \{\s*(\.itp-field input[^{]*)\{ border-color: var\(--ink-3\); \}\s*\}/.exec(css);
+  assert.equal(flat(screen?.[1] ?? ''), flat(fields[1]), 'every field the rule covers gets the edge');
+  assert.ok(screen.index < css.indexOf('.itp-field input:focus-visible'), 'the blue focus edge still comes after it');
+  assert.ok(css.includes('@media screen { .ra-due input[type="date"] { border-color: var(--ink-3); } }'), 'the date asked for in a due-date box');
+});
+
 test('site bundle: pages byte-identical to dist, an offline zip, and a manifest of hashes', async (t) => {
   // site-bundle refuses to run without the website's brand check (scripts/brand-check.js).
   const { websiteChecker } = await import('../scripts/brand-check.js');
